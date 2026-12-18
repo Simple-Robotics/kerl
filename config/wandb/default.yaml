@@ -1,0 +1,5 @@
+wandb_project_name: kerl
+wandb_entity: null
+wandb_mode: offline
+wandb_dir: .                        # also the parent of runs/
+wandb_group: null

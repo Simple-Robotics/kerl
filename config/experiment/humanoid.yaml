@@ -1,0 +1,15 @@
+# @package _global_
+
+env:
+  env_id: humanoid
+
+train:
+  total_env_steps: 100_000_000
+  num_epochs: 100
+
+architecture:
+  actor_network_depth: 64
+  critic_network_depth: 64
+
+wandb:
+  wandb_group: humanoid

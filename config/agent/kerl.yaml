@@ -1,0 +1,10 @@
+agent_name: kerl
+discount: 0.99
+entropy_param: 0.5                  # target entropy = -entropy_param * action_dim
+disable_entropy: false
+embed_dim: 1024                     # number of random Fourier features m
+kernel: gaussian                    # gaussian | laplacian | cauchy
+bandwidth: [100.0, 30.0, 10.0, 3.0, 1.0, 0.3, 0.1, 0.03]
+score_type: mmd                     # mmd | similarity
+num_critics: 1                      # >1: independent critics, actor uses their mean score (not used in the paper)
+rff_embedding: cosine_bias          # cosine_bias | sincos

@@ -1,0 +1,64 @@
+defaults:
+  - agent: kerl
+  - wandb: default
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+hydra:
+  run:
+    dir: .
+
+seed: 1000
+
+train:
+  total_env_steps: 100_000_000      # summed over num_envs
+  num_epochs: 100                   # one evaluation per epoch
+  unroll_length: 62
+  max_replay_size: 10000            # per environment
+  min_replay_size: 1000             # per environment, collected before training
+  batch_size: 512
+  num_episodes_per_env: 1
+  training_steps_multiplier: 1
+  use_all_batches: false
+  num_sgd_batches_per_training_step: 800
+  track: false                      # log to W&B
+  checkpoint: false                 # save final.pkl (needed by reconstruct.py)
+  num_checkpoints: 1
+  run_dir: null
+  resume: false                     # resume from <run_dir>/last.pkl
+  keep_last_checkpoint_only: false
+  last_checkpoint_every: 1
+  max_walltime_hours: 0             # >0: save last.pkl and exit after this many hours
+  num_actor_snapshots: 0
+  capture_vis: true                 # render the final policy to HTML
+  vis_length: 1000
+  num_render: 10
+  expl_actor: true                  # stochastic policy for data collection
+  eval_actor: false                 # deterministic policy for evaluation
+  evaluate_last_five_epoch: true
+  # set at startup by utils.utils.calculate_steps
+  env_steps_per_actor_step: ???
+  num_prefill_env_steps: ???
+  num_prefill_actor_steps: ???
+  num_training_steps_per_epoch: ???
+
+optimizer:
+  actor_lr: 0.0003
+  critic_lr: 0.0003
+  alpha_lr: 0.0003
+
+architecture:
+  critic_network_width: 256
+  critic_network_depth: 16
+  actor_network_width: 256
+  actor_network_depth: 16
+  depth_skip: 4                     # layers per residual block
+  activation: "swish"
+  use_residuals: true
+
+env:
+  env_id: humanoid
+  eval_env_id: null                 # evaluate on another env (stitching)
+  episode_length: 1000
+  num_envs: 512
+  num_eval_envs: 150

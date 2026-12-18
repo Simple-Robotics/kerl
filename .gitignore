@@ -1,0 +1,50 @@
+# --- Training / experiment outputs -------------------------------------------
+runs/
+outputs/
+multirun/
+.hydra/
+wandb/
+!config/wandb/
+logs/
+results/
+videos/
+checkpoints/
+*.ckpt
+*.pkl
+*.npz
+*.npy
+*.hdf5
+*.mp4
+*.log
+train.log
+metrics.jsonl
+.submitit/
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+.venv/
+venv/
+.env
+.env.*
+
+# --- Tooling caches ----------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Editors / OS ------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+
+# MuJoCo writes this file next to the process on some errors.
+MUJOCO_LOG.TXT

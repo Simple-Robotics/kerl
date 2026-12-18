@@ -1,0 +1,15 @@
+# @package _global_
+
+env:
+  env_id: humanoid_u_maze
+
+train:
+  total_env_steps: 400_000_000
+  num_epochs: 400
+
+architecture:
+  actor_network_depth: 32
+  critic_network_depth: 32
+
+wandb:
+  wandb_group: humanoid_u_maze

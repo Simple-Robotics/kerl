@@ -1,0 +1,15 @@
+# @package _global_
+
+env:
+  env_id: humanoid_hardest_maze
+
+train:
+  total_env_steps: 800_000_000
+  num_epochs: 800
+
+architecture:
+  actor_network_depth: 128
+  critic_network_depth: 128
+
+wandb:
+  wandb_group: humanoid_hardest_maze

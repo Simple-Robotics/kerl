@@ -1,0 +1,30 @@
+# @package _global_
+
+env:
+  env_id: ant
+  num_envs: 8
+  num_eval_envs: 4
+  episode_length: 50
+
+train:
+  total_env_steps: 20000
+  num_epochs: 2
+  batch_size: 32
+  max_replay_size: 1000
+  min_replay_size: 50
+  unroll_length: 10
+  num_sgd_batches_per_training_step: 2
+  capture_vis: false
+  checkpoint: false
+  track: false
+
+architecture:
+  critic_network_depth: 2
+  actor_network_depth: 2
+  depth_skip: 1
+
+agent:
+  embed_dim: 64
+
+wandb:
+  wandb_mode: disabled
