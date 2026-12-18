@@ -75,16 +75,7 @@ uv run reconstruct.py --run-dir checkpoints/kerl_ant_big_maze_depth64.pkl --goal
 `--from-rollout` decodes several keyframes from `--t` on, and `--run-dir` also takes the directory of your own run;
 `uv run reconstruct.py --help` lists the options.
 
-## Citing Kerl
-
-```bibtex
-@inproceedings{nguimatsiatiofack2027kerl,
-  title     = {What Goals Are Ahead? {Kerl}: Kernel Mean Embedding to Scale {RL}},
-  author    = {Nguimatsia Tiofack, Franki and Le Hellard, Theotime and Schramm, Fabian and Carpentier, Justin},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
-}
-```
+## Acknowledgements
 
 Kerl builds on [JaxGCRL](https://github.com/MichalBortkiewicz/JaxGCRL) and
 [scaling-crl](https://github.com/wang-kevin3290/scaling-crl): the environments, replay buffer, networks and
